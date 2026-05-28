@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 강릉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS (파란 계열 - 수정1.html 기준) ===== */
+:root,[data-theme="light"]{
+  --color-bg:#e8f4fa;--color-surface:#ffffff;--color-surface-2:#f5fafd;
+  --color-surface-offset:#d6ecf5;--color-surface-offset-2:#c4e2f0;
+  --color-surface-dynamic:#aed3e8;--color-divider:#92c2da;--color-border:#78b0cc;
+  --color-text:#0a1e2e;--color-text-muted:#2e5a78;--color-text-faint:#6a9ab5;
+  --color-text-inverse:#ffffff;--color-primary:#0b6ea5;--color-primary-hover:#08568a;
+  --color-primary-active:#053d65;--color-primary-highlight:#c2e2f5;
+  --color-accent:#0a9e8e;--color-accent-hover:#087d70;--color-accent-highlight:#b8ece8;
+  --color-warm:#c47a2e;--color-warm-highlight:#f0dfc0;
+  --color-snow:#6a8cb8;--color-snow-highlight:#ccdaea;
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;
+  --radius-2xl:1.5rem;--radius-full:9999px;
+  --shadow-sm:0 1px 3px rgba(10,30,46,.08);--shadow-md:0 4px 12px rgba(10,30,46,.13);
+  --shadow-lg:0 12px 32px rgba(10,30,46,.18);--transition:180ms cubic-bezier(.16,1,.3,1);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+  --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+  --space-12:3rem;--space-16:4rem;--space-20:5rem;
+  --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(1.8rem,1.1rem + 2.2vw,3rem);
+  --font-display:'Noto Serif KR',Georgia,serif;--font-body:'Noto Sans KR',sans-serif;
+  --content-default:1100px;
+}
+[data-theme="dark"]{
+  --color-bg:#061420;--color-surface:#0c2030;--color-surface-2:#0f2838;
+  --color-surface-offset:#102535;--color-surface-offset-2:#162e42;
+  --color-surface-dynamic:#1c3a52;--color-divider:#1e3d58;--color-border:#285070;
+  --color-text:#cce6f5;--color-text-muted:#6aaac8;--color-text-faint:#3e7898;
+  --color-text-inverse:#061420;--color-primary:#38b0e0;--color-primary-hover:#1c95c8;
+  --color-primary-active:#1278a8;--color-primary-highlight:#0c3850;
+  --color-accent:#28cfc0;--color-accent-hover:#18b0a2;--color-accent-highlight:#0c3530;
+  --color-warm:#e09848;--color-warm-highlight:#3e2e18;
+  --color-snow:#88aad8;--color-snow-highlight:#1e2c3e;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.55);
+}
+
+/* ===== BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:none;text-size-adjust:none;-webkit-font-smoothing:antialiased;scroll-padding-top:80px;}
+body{font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);min-height:100dvh;line-height:1.6;}
+img{display:block;max-width:100%;height:auto;}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit;}
+a{color:inherit;text-decoration:none;}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm);}
+h1,h2,h3,h4,h5,h6{line-height:1.15;}
+
+/* ===== LAYOUT ===== */
+.container{max-width:var(--content-default);margin-inline:auto;padding-inline:var(--space-4);}
+@media(min-width:768px){.container{padding-inline:var(--space-8);}}
+
+/* ===== HEADER ===== */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(6,20,32,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(56,176,224,.15);padding-block:var(--space-3);}
+[data-theme="light"] .site-header{background:rgba(255,255,255,.88);border-bottom:1px solid rgba(11,110,165,.12);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);}
+.logo{display:flex;align-items:center;gap:var(--space-2);font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;color:var(--color-primary);}
+.theme-toggle{width:40px;height:40px;border-radius:var(--radius-full);display:grid;place-items:center;color:var(--color-text-muted);background:var(--color-surface-offset);border:1px solid rgba(11,110,165,.15);transition:background var(--transition),color var(--transition);}
+.theme-toggle:hover{color:var(--color-text);background:var(--color-surface-offset-2);}
+
+/* ===== HERO ===== */
+.hero{padding-block:clamp(var(--space-12),8vw,var(--space-20));background:linear-gradient(to bottom,rgba(6,20,32,.45) 0%,rgba(6,20,32,.2) 50%,rgba(6,20,32,.6) 100%),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover no-repeat;position:relative;overflow:hidden;}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:var(--space-8);align-items:center;position:relative;}
+@media(min-width:768px){.hero-inner{grid-template-columns:1fr 1fr;gap:var(--space-12);}}
+.hero-label{font-size:var(--text-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#90d8f8;margin-bottom:var(--space-3);}
+.hero-title{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;color:#fff;margin-bottom:var(--space-4);line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.4);}
+.hero-desc{font-size:var(--text-base);color:rgba(255,255,255,.85);max-width:48ch;margin-bottom:var(--space-6);}
+.hero-cta{display:inline-flex;align-items:center;gap:var(--space-2);background:var(--color-primary);color:#fff;padding:var(--space-3) var(--space-6);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;box-shadow:var(--shadow-md);transition:background var(--transition),box-shadow var(--transition);}
+.hero-cta:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-lg);}
+
+/* ===== 현재 날씨 카드 ===== */
+.weather-card-hero{background:rgba(255,255,255,.18);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.3);border-radius:var(--radius-2xl);padding:var(--space-6);box-shadow:var(--shadow-lg);}
+[data-theme="light"] .weather-card-hero{background:rgba(255,255,255,.85);border:1px solid rgba(11,110,165,.15);}
+.weather-main{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4);}
+.weather-icon-big{font-size:4rem;line-height:1;}
+.weather-temp-big{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;color:#fff;line-height:1;}
+[data-theme="light"] .weather-temp-big{color:var(--color-text);}
+.weather-cond{font-size:var(--text-sm);color:rgba(255,255,255,.75);margin-top:var(--space-1);}
+[data-theme="light"] .weather-cond{color:var(--color-text-muted);}
+.weather-meta{display:flex;gap:var(--space-4);flex-wrap:wrap;}
+.weather-meta-item{display:flex;align-items:center;gap:var(--space-1);font-size:var(--text-xs);color:rgba(255,255,255,.75);}
+[data-theme="light"] .weather-meta-item{color:var(--color-text-muted);}
+.weather-location{font-size:var(--text-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#90d8f8;margin-bottom:var(--space-3);display:flex;align-items:center;gap:var(--space-1);}
+[data-theme="light"] .weather-location{color:var(--color-primary);}
+.fetch-btn{width:100%;background:var(--color-primary);color:#fff;border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);font-size:var(--text-sm);font-weight:600;margin-top:var(--space-4);display:flex;align-items:center;justify-content:center;gap:var(--space-2);border:none;transition:background var(--transition);}
+.fetch-btn:hover{background:var(--color-primary-hover);}
+
+/* ===== 일주일 예보 카드 ===== */
+.weekly-weather-card{width:100%;padding:22px 24px;background:var(--color-surface);border-radius:var(--radius-2xl);box-shadow:var(--shadow-md);border:1px solid rgba(11,110,165,.1);margin:0 0 0;}
+.weekly-weather-card h3{margin:0 0 16px;font-size:var(--text-base);font-weight:700;color:var(--color-primary);font-family:var(--font-display);}
+.weekly-weather-row{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;}
+.weekly-item{padding:14px 8px;background:var(--color-surface-offset);border-radius:var(--radius-lg);text-align:center;}
+.weekly-item .day{font-weight:700;margin-bottom:8px;color:var(--color-text);font-size:var(--text-xs);}
+.weekly-item .icon{font-size:1.8rem;margin-bottom:6px;}
+.weekly-item .temp{font-size:0.85rem;color:var(--color-text);font-weight:500;}
+.weekly-item .desc{font-size:0.75rem;color:var(--color-text-muted);margin-top:4px;}
+.weather-loading{grid-column:1/-1;text-align:center;color:var(--color-text-muted);padding:16px 0;font-size:var(--text-sm);}
+@media(max-width:768px){.weekly-weather-row{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:480px){.weekly-weather-row{grid-template-columns:repeat(3,1fr);}}
+
+/* ===== MAIN SECTION ===== */
+.main-section{padding-block:clamp(var(--space-10),6vw,var(--space-16));}
+.section-label{font-size:var(--text-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--space-2);}
+.section-title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--color-text);margin-bottom:var(--space-2);}
+.section-desc{font-size:var(--text-base);color:var(--color-text-muted);max-width:60ch;margin-bottom:var(--space-8);}
+
+/* ===== WEATHER TABS ===== */
+.weather-tabs{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-8);}
+.weather-tab{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:500;background:var(--color-surface);color:var(--color-text-muted);border:1px solid rgba(11,110,165,.12);cursor:pointer;transition:background var(--transition),color var(--transition);}
+.weather-tab:hover{background:var(--color-surface-offset);color:var(--color-text);}
+.weather-tab.active{font-weight:700;border-width:2px;}
+.weather-tab[data-weather="all"].active{background:var(--color-primary-highlight);color:var(--color-primary);border-color:var(--color-primary);}
+.weather-tab[data-weather="sunny"].active{background:var(--color-warm-highlight);color:var(--color-warm);border-color:var(--color-warm);}
+.weather-tab[data-weather="cloudy"].active{background:var(--color-surface-offset-2);color:var(--color-text);border-color:var(--color-border);}
+.weather-tab[data-weather="rainy"].active{background:var(--color-primary-highlight);color:var(--color-primary);border-color:var(--color-primary);}
+.weather-tab[data-weather="snowy"].active{background:var(--color-snow-highlight);color:var(--color-snow);border-color:var(--color-snow);}
+
+/* ===== SPOTS GRID ===== */
+.spots-panel{display:none;}
+.spots-panel.active{display:block;}
+.spots-grid-inner{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:var(--space-4);}
+@media(min-width:900px){.spots-grid-inner{grid-template-columns:repeat(3,1fr);}}
+
+/* ===== PAGINATION (통합본3 기준) ===== */
+.pagination{display:flex;justify-content:center;gap:var(--space-2);margin-top:var(--space-8);flex-wrap:wrap;}
+.page-btn{width:36px;height:36px;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:500;background:var(--color-surface);color:var(--color-text-muted);border:1px solid var(--color-border);cursor:pointer;transition:background var(--transition),color var(--transition);display:grid;place-items:center;}
+.page-btn:hover{background:var(--color-surface-offset);color:var(--color-text);}
+.page-btn.active{background:var(--color-primary);color:#fff;border-color:var(--color-primary);font-weight:700;}
+
+/* ===== API LOADING ===== */
+.api-loading{text-align:center;padding:var(--space-12);color:var(--color-text-muted);font-size:var(--text-sm);}
+.spin{display:inline-block;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ===== SPOT CARD ===== */
+.spot-card{background:var(--color-surface);border:1px solid rgba(11,110,165,.1);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform var(--transition),box-shadow var(--transition);cursor:pointer;position:relative;}
+.spot-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.spot-img-wrap{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--color-surface-offset);}
+.spot-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.spot-card:hover .spot-img-wrap img{transform:scale(1.05);}
+.spot-img-emoji-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,var(--color-surface-offset) 0%,var(--color-surface-dynamic) 100%);}
+.spot-body{padding:var(--space-4);flex:1;display:flex;flex-direction:column;gap:var(--space-2);}
+.spot-category{font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.spot-name{font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;color:var(--color-text);}
+.spot-desc{font-size:var(--text-sm);color:var(--color-text-muted);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.spot-tags{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-2);}
+.tag{padding:2px var(--space-2);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:500;background:var(--color-surface-offset);color:var(--color-text-muted);border:1px solid rgba(11,110,165,.08);}
+.spot-footer{padding:var(--space-3) var(--space-4);border-top:1px solid rgba(11,110,165,.06);display:flex;align-items:center;justify-content:space-between;}
+.spot-distance{font-size:var(--text-xs);color:var(--color-text-faint);display:flex;align-items:center;gap:var(--space-1);}
+.spot-badge{padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;display:inline-flex;align-items:center;gap:var(--space-1);}
+.badge-sunny{background:var(--color-warm-highlight);color:var(--color-warm);}
+.badge-cloudy{background:var(--color-surface-offset-2);color:var(--color-text-muted);}
+.badge-rainy{background:var(--color-primary-highlight);color:var(--color-primary);}
+.badge-snowy{background:var(--color-snow-highlight);color:var(--color-snow);}
+.spot-card.hidden{display:none;}
+
+/* ===== 즐겨찾기 하트 + 카운트 (통합_수정최종본 기준) ===== */
+.favorite-toggle{
+  position:absolute;top:12px;right:12px;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:42px;min-height:52px;padding:6px 4px;
+  background:rgba(255,255,255,.92);border-radius:20px;
+  box-shadow:var(--shadow-sm);cursor:pointer;user-select:none;
+  transition:transform 0.2s;
+}
+.favorite-toggle:hover{transform:scale(1.08);}
+.favorite-heart{font-size:1.4rem;filter:grayscale(1);transition:filter 0.2s;line-height:1;}
+.favorite-toggle.is-active .favorite-heart{filter:grayscale(0);}
+.favorite-count{margin-top:2px;font-size:11px;font-weight:700;color:#e5484d;line-height:1;}
+
+/* 상세페이지 하트 */
+.detail-favorite-toggle{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:48px;padding:6px 8px;border-radius:18px;
+  background:rgba(255,255,255,.92);box-shadow:var(--shadow-sm);
+  cursor:pointer;flex-shrink:0;transition:transform 0.2s;
+}
+[data-theme="dark"] .detail-favorite-toggle{background:rgba(12,32,48,.92);}
+.detail-favorite-toggle:hover{transform:scale(1.05);}
+.detail-favorite-toggle .favorite-heart{font-size:1.4rem;filter:grayscale(1);}
+.detail-favorite-toggle.is-active .favorite-heart{filter:grayscale(0);}
+
+/* ===== 필터 버튼 ===== */
+.filter-container{margin-bottom:var(--space-6);display:flex;gap:var(--space-2);flex-wrap:wrap;}
+.filter-btn{padding:var(--space-2) var(--space-4);border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:var(--text-sm);background:var(--color-surface);color:var(--color-text-muted);cursor:pointer;transition:background var(--transition),color var(--transition);}
+.filter-btn.active{background:var(--color-primary);color:#fff;border-color:var(--color-primary);}
+
+/* ===== 날씨 배너 ===== */
+.weather-banner{margin-bottom:var(--space-6);padding:var(--space-4) var(--space-5);border-radius:var(--radius-xl);display:flex;align-items:flex-start;gap:var(--space-3);font-size:var(--text-sm);border:1px solid;}
+.banner-sunny{background:var(--color-warm-highlight);color:var(--color-warm);border-color:rgba(196,122,46,.25);}
+.banner-cloudy{background:var(--color-surface-offset-2);color:var(--color-text-muted);border-color:var(--color-border);}
+.banner-rainy{background:var(--color-primary-highlight);color:var(--color-primary);border-color:rgba(11,110,165,.25);}
+.banner-snowy{background:var(--color-snow-highlight);color:var(--color-snow);border-color:rgba(106,140,184,.25);}
+.banner-icon{font-size:1.5rem;flex-shrink:0;line-height:1;}
+.banner-text strong{display:block;font-weight:700;margin-bottom:var(--space-1);}
+
+/* ===== 꿀팁 ===== */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:var(--space-4);margin-top:var(--space-6);}
+.tip-card{background:var(--color-surface);border:1px solid rgba(11,110,165,.1);border-radius:var(--radius-xl);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3);}
+a.tip-card{text-decoration:none;color:inherit;}
+a.tip-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);transition:box-shadow var(--transition),transform var(--transition);}
+.tip-icon{font-size:2rem;line-height:1;}
+.tip-title{font-weight:700;font-size:var(--text-base);color:var(--color-text);}
+.tip-body{font-size:var(--text-sm);color:var(--color-text-muted);}
+
+/* ===== 버스 팝업메뉴 ===== */
+.popup-menu{display:none;margin-top:10px;border-top:1px solid var(--color-border);padding-top:10px;}
+.popup-menu a{display:block;padding:6px 0;color:var(--color-primary);text-decoration:none;font-size:14px;}
+.popup-menu a:hover{text-decoration:underline;}
+
+/* ===== FOOTER ===== */
+.site-footer{border-top:1px solid rgba(11,110,165,.1);padding-block:var(--space-8);color:var(--color-text-faint);font-size:var(--text-xs);text-align:center;}
+
+/* ===== LOADING/SKELETON ===== */
+.skeleton{background:linear-gradient(90deg,var(--color-surface-offset) 25%,var(--color-surface-dynamic) 50%,var(--color-surface-offset) 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite;border-radius:var(--radius-sm);}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ===== DETAIL MODAL ===== */
+.detail-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:var(--space-4);overflow-y:auto;}
+.detail-overlay.open{display:flex;}
+.detail-modal{background:var(--color-bg);border-radius:var(--radius-2xl);width:100%;max-width:760px;margin:auto;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35);animation:modal-in .28s cubic-bezier(.16,1,.3,1);}
+@keyframes modal-in{from{opacity:0;transform:translateY(24px) scale(.97);}to{opacity:1;transform:none;}}
+.detail-hero{position:relative;width:100%;aspect-ratio:16/9;background:var(--color-surface-offset);overflow:hidden;}
+.detail-hero-emoji{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;background:linear-gradient(135deg,var(--color-surface-offset) 0%,var(--color-surface-dynamic) 100%);}
+.detail-hero-badge{position:absolute;top:var(--space-4);left:var(--space-4);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:700;backdrop-filter:blur(8px);}
+.detail-close{position:absolute;top:var(--space-4);right:var(--space-4);width:40px;height:40px;border-radius:var(--radius-full);background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:1.2rem;font-weight:700;transition:background .15s;cursor:pointer;}
+.detail-close:hover{background:rgba(0,0,0,.7);}
+.detail-gallery-wrap{position:relative;background:var(--color-surface);border-bottom:1px solid rgba(11,110,165,.06);}
+.detail-gallery{display:flex;gap:var(--space-2);padding:var(--space-3) var(--space-5);overflow-x:auto;scrollbar-width:none;}
+.detail-gallery::-webkit-scrollbar{display:none;}
+.gallery-thumb{flex-shrink:0;width:80px;height:60px;border-radius:var(--radius-md);overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .15s;}
+.gallery-thumb.active{border-color:var(--color-primary);}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover;}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:14px;cursor:pointer;z-index:10;border:none;transition:background .15s;}
+.gallery-nav:hover{background:rgba(0,0,0,.7);}
+.gallery-nav-prev{left:4px;}
+.gallery-nav-next{right:4px;}
+.detail-body{padding:var(--space-6);}
+.detail-category{font-size:var(--text-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:var(--space-2);}
+.detail-name{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--color-text);margin-bottom:0;}
+.detail-name-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:var(--space-5);}
+.detail-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-bottom:var(--space-5);}
+@media(max-width:540px){.detail-info-grid{grid-template-columns:1fr;}}
+.detail-info-item{background:var(--color-surface);border:1px solid rgba(11,110,165,.07);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);display:flex;align-items:flex-start;gap:var(--space-3);}
+.detail-info-icon{font-size:1.25rem;flex-shrink:0;line-height:1.4;}
+.detail-info-label{font-size:var(--text-xs);color:var(--color-text-faint);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.detail-info-value{font-size:var(--text-sm);color:var(--color-text);font-weight:500;margin-top:2px;}
+.detail-desc-section{margin-bottom:var(--space-5);}
+.detail-desc-section h4{font-size:var(--text-sm);font-weight:700;color:var(--color-text);margin-bottom:var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid rgba(11,110,165,.08);}
+.detail-desc-section p{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.75;}
+.detail-tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-5);}
+.detail-actions{display:flex;gap:var(--space-3);flex-wrap:wrap;}
+.detail-btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-5);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;transition:background var(--transition),box-shadow var(--transition);}
+.detail-btn-primary{background:var(--color-primary);color:#fff;box-shadow:var(--shadow-sm);}
+.detail-btn-primary:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-md);}
+.detail-btn-secondary{background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border);}
+.detail-btn-secondary:hover{background:var(--color-surface-offset);}
+.ktcl-badge{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid rgba(11,110,165,.06);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .hero-inner{grid-template-columns:1fr;}
+  .weather-tabs{gap:var(--space-1);}
+  .weather-tab{padding:var(--space-2) var(--space-3);font-size:var(--text-xs);}
+  .detail-modal{border-radius:var(--radius-xl);}
+}
+
+/* ===== 지도 ===== */
+#map-section{padding-block:clamp(var(--space-8),4vw,var(--space-12));background:var(--color-surface-2);}
+#map{width:100%;height:500px;border-radius:var(--radius-2xl);box-shadow:var(--shadow-md);border:1px solid var(--color-border);overflow:hidden;}
+@media(max-width:640px){#map{height:340px;}}
+
+/* ===== 검색 추천 ===== */
+#search-suggestions{
+  margin-top:-var(--space-4);margin-bottom:var(--space-4);
+  background:var(--color-surface);border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);
+  font-size:var(--text-sm);display:none;
+}
+#search-suggestions>div[style*="cursor:pointer"]:hover{
+  background:var(--color-surface-offset);border-radius:var(--radius-md);
+}
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAnZ-cQdBBSCquMjIzHt8ibdA3QzjWaepE",
+  authDomain: "today-gangneung.firebaseapp.com",
+  projectId: "today-gangneung",
+  storageBucket: "today-gangneung.firebasestorage.app",
+  messagingSenderId: "105594028688",
+  appId: "1:105594028688:web:0390b4418b5753d6b68e15"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ===== Firestore 하트 카운트 가져오기 ===== */
+window.getHeartCountFromDB = async function(id){
+  try{
+    const ref = doc(db, 'hearts', id);
+    const snap = await getDoc(ref);
+    if(snap.exists()) return snap.data().count;
+    // 문서 없으면 0으로 초기화
+    await setDoc(ref, { count: 0 });
+    return 0;
+  }catch(e){
+    console.warn('하트 카운트 로드 실패:', e);
+    return 0;
+  }
+};
+
+/* ===== Firestore 하트 토글 ===== */
+window.toggleHeartInDB = async function(id, isAdding){
+  try{
+    const ref = doc(db, 'hearts', id);
+    const snap = await getDoc(ref);
+    if(!snap.exists()){
+      await setDoc(ref, { count: isAdding ? 1 : 0 });
+    } else {
+      await updateDoc(ref, { count: increment(isAdding ? 1 : -1) });
+    }
+    const updated = await getDoc(ref);
+    return Math.max(0, updated.data().count);
+  }catch(e){
+    console.warn('하트 토글 실패:', e);
+    return null;
+  }
+};
+</script>
+</head>
+<body>
+
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="2"/><path d="M7 20 Q10 10 14 12 Q18 14 21 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="14" cy="10" r="2.5" fill="currentColor"/><path d="M6 23 Q14 18 22 23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/></svg>
+        오늘의 강릉
+      </a>
+      <button class="theme-toggle" data-theme-toggle aria-label="테마 전환"></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO + 현재날씨 -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-label">강원도 강릉 · 실시간 날씨 기반</p>
+        <h1 class="hero-title" id="hero-title">오늘 강릉, 어디 갈까?</h1>
+        <p class="hero-desc">날씨 보고 딱 맞는 곳 추천해드릴게요 ☀️🌧️❄️</p>
+        <a href="#recommendations" class="hero-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+          지금 추천받기
+        </a>
+      </div>
+      <div class="weather-card-hero">
+        <div class="weather-location">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          강릉시, 강원도
+        </div>
+        <div class="weather-main">
+          <div class="weather-icon-big" id="w-icon">⛅</div>
+          <div>
+            <div class="weather-temp-big" id="w-temp">--°</div>
+            <div class="weather-cond" id="w-cond">날씨 불러오는 중…</div>
+          </div>
+        </div>
+        <div class="weather-meta">
+          <div class="weather-meta-item"><span>💧</span><span id="w-humid">--%</span></div>
+          <div class="weather-meta-item"><span>💨</span><span id="w-wind">-- m/s</span></div>
+          <div class="weather-meta-item"><span>☁</span><span id="w-cloud">--%</span></div>
+        </div>
+        <button class="fetch-btn" id="fetch-btn" onclick="loadWeather()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="fetch-icon"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          날씨 새로 불러오기
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 일주일 예보 -->
+<div class="container" style="padding-block:var(--space-8);">
+  <div class="weekly-weather-card">
+    <h3>📅 주간 날씨 예보</h3>
+    <div id="weeklyWeather" class="weekly-weather-row">
+      <div class="weather-loading">주간 날씨 불러오는 중…</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN: 추천 명소 -->
+<main id="main">
+  <section class="main-section" id="recommendations" aria-labelledby="rec-title">
+    <div class="container">
+      <p class="section-label">날씨별 추천 명소</p>
+      <h2 class="section-title" id="rec-title">지금 강릉에서 가볼 만한 곳</h2>
+      <div class="filter-container">
+        <button onclick="filterAll(event)" class="filter-btn active">전체보기</button>
+        <button onclick="filterFavorites(event)" class="filter-btn">❤️ 내 즐겨찾기</button>
+      </div>
+      <p class="section-desc">현재 날씨 탭을 선택하거나, 위에서 날씨를 불러오면 자동으로 적합한 관광지를 안내해 드립니다.</p>
+
+      <!-- 검색창 -->
+      <div style="margin-bottom:var(--space-6);">
+        <input type="text" id="search-input" placeholder="관광지 검색 (예: 해변, 카페, 오죽헌)" oninput="filterSpots()"
+          style="width:100%;padding:12px 16px;border-radius:var(--radius-lg);border:1px solid var(--color-border);font-size:var(--text-sm);background:var(--color-surface);color:var(--color-text);outline:none;">
+        <div id="search-suggestions"></div>
+      </div>
+
+      <!-- 날씨 배너 -->
+      <div class="weather-banner banner-cloudy" id="weather-banner" role="alert" aria-live="polite">
+        <div class="banner-icon">⛅</div>
+        <div class="banner-text">
+          <strong id="banner-title">날씨를 먼저 불러와 주세요</strong>
+          <span id="banner-body">상단의 "날씨 새로 불러오기" 버튼을 눌러 현재 강릉 날씨를 확인하세요.</span>
+        </div>
+      </div>
+
+      <!-- 탭 -->
+      <div class="weather-tabs" role="tablist">
+        <button class="weather-tab" role="tab" aria-selected="false" data-weather="all" onclick="switchTab('all')">🗺️ 전체</button>
+        <button class="weather-tab active" role="tab" aria-selected="true" data-weather="sunny" onclick="switchTab('sunny')">☀️ 맑음</button>
+        <button class="weather-tab" role="tab" aria-selected="false" data-weather="cloudy" onclick="switchTab('cloudy')">⛅ 흐림</button>
+        <button class="weather-tab" role="tab" aria-selected="false" data-weather="rainy" onclick="switchTab('rainy')">🌧️ 비</button>
+        <button class="weather-tab" role="tab" aria-selected="false" data-weather="snowy" onclick="switchTab('snowy')">❄️ 눈</button>
+      </div>
+
+      <!-- 패널 -->
+      <div class="spots-panel" id="panel-all"><div id="grid-all"><div class="api-loading"><span class="spin">🌀</span><br><br>관광지 불러오는 중…</div></div></div>
+      <div class="spots-panel active" id="panel-sunny"><div id="grid-sunny"><div class="api-loading"><span class="spin">🌀</span><br><br>관광지 불러오는 중…</div></div></div>
+      <div class="spots-panel" id="panel-cloudy"><div id="grid-cloudy"><div class="api-loading"><span class="spin">🌀</span><br><br>관광지 불러오는 중…</div></div></div>
+      <div class="spots-panel" id="panel-rainy"><div id="grid-rainy"><div class="api-loading"><span class="spin">🌀</span><br><br>관광지 불러오는 중…</div></div></div>
+      <div class="spots-panel" id="panel-snowy"><div id="grid-snowy"><div class="api-loading"><span class="spin">🌀</span><br><br>관광지 불러오는 중…</div></div></div>
+    </div>
+  </section>
+
+  <!-- 지도 -->
+  <section id="map-section">
+    <div class="container">
+      <p class="section-label">관광지 지도</p>
+      <h2 class="section-title">강릉 관광지 한눈에 보기</h2>
+      <p class="section-desc">관광지 마커를 클릭하면 이름을 확인할 수 있습니다. 📍 는 현재 내 위치입니다.</p>
+      <div id="map"></div>
+    </div>
+  </section>
+
+  <!-- 교통정보 -->
+  <section class="main-section" style="background:var(--color-surface-offset);">
+    <div class="container">
+      <p class="section-label">실시간 교통정보</p>
+      <h2 class="section-title">강릉 교통 현황</h2>
+      <p class="section-desc">강릉시 실시간 교통 상황을 확인하세요.</p>
+      <div style="width:100%;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--color-border);">
+        <iframe src="https://www.gn.go.kr/its/index.do#n" width="100%" height="650" style="border:none;display:block;" title="강릉 실시간 교통정보" loading="lazy">
+          <p>교통정보를 불러올 수 없습니다. <a href="https://www.gn.go.kr/its/index.do" target="_blank">강릉시 교통정보 바로가기</a></p>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 꿀팁 (통합본3 기준) -->
+  <section class="main-section" style="background:var(--color-surface);">
+    <div class="container">
+      <p class="section-label">강릉 여행 꿀팁</p>
+      <h2 class="section-title">알아두면 좋은 정보</h2>
+      <div class="tips-grid">
+        <div class="tip-card"><div class="tip-icon">☕</div><div class="tip-title">커피 도시</div><p class="tip-body">전국 커피 소비량 1위 도시. 보헤미안, 테라로사 등 강릉만의 스페셜티 카페를 꼭 방문해보세요.</p></div>
+        <div class="tip-card"><div class="tip-icon">🥣</div><div class="tip-title">초당 순두부</div><p class="tip-body">동해 바닷물로 만든 강릉 고유 음식. 초당동 순두부마을에서 두부전골·순두부찌개를 꼭 맛보세요.</p></div>
+        <div class="tip-card"><div class="tip-icon">🌤️</div><div class="tip-title">강릉 날씨 특성</div><p class="tip-body">태백산맥 동쪽 영동 지방으로, 같은 날 서울이 맑아도 강릉은 눈·비가 올 수 있습니다. 출발 전 날씨 확인 필수!</p></div>
+        <a class="tip-card" href="https://www.coffeefestival.net/" target="_blank">
+          <div class="tip-icon">☕</div>
+          <div class="tip-title">강릉 커피축제</div>
+          <p class="tip-body">매년 가을 강릉에서 열리는 대표 축제. 다양한 커피 체험과 공연을 즐길 수 있습니다. <span style="color:var(--color-primary);">공식 사이트 바로가기 →</span></p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <p>© 2026 오늘의 강릉 · 날씨: <a href="https://open-meteo.com" target="_blank" style="color:var(--color-primary)">Open-Meteo (KMA)</a> · 관광정보: <a href="https://api.visitkorea.or.kr" target="_blank" style="color:var(--color-primary)">한국관광콘텐츠랩</a></p>
+    <p style="margin-top:var(--space-2)">강원도 강릉시 · 실시간 날씨 기반 관광지 추천 플랫폼</p>
+  </div>
+</footer>
+
+<!-- DETAIL MODAL -->
+<div class="detail-overlay" id="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-modal-name" onclick="handleOverlayClick(event)">
+  <div class="detail-modal" id="detail-modal">
+    <div class="detail-hero" id="detail-hero">
+      <div class="detail-hero-emoji" id="detail-hero-emoji">🏞️</div>
+      <div class="detail-hero-badge badge-sunny" id="detail-badge">☀️ 맑음 추천</div>
+      <button class="detail-close" onclick="closeDetail()" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-gallery-wrap" id="detail-gallery-wrap" style="display:none">
+      <button class="gallery-nav gallery-nav-prev" onclick="scrollGallery(-1)">‹</button>
+      <div class="detail-gallery" id="detail-gallery"></div>
+      <button class="gallery-nav gallery-nav-next" onclick="scrollGallery(1)">›</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-category" id="detail-category">관광지</div>
+      <!-- 제목 + 하트 카운트 (통합_수정최종본 방식) -->
+      <div class="detail-name-row">
+        <h2 class="detail-name" id="detail-modal-name">관광지 이름</h2>
+        <div class="detail-favorite-toggle" id="detail-favorite" onclick="toggleDetailFavorite(event)">
+          <div class="favorite-heart">❤️</div>
+          <div class="favorite-count" id="detail-favorite-count">0</div>
+        </div>
+      </div>
+      <div class="detail-info-grid" id="detail-info-grid"></div>
+      <div class="detail-desc-section">
+        <h4>소개</h4>
+        <p id="detail-desc">설명을 불러오는 중입니다.</p>
+      </div>
+      <div class="detail-tags" id="detail-tags"></div>
+      <div class="detail-actions" id="detail-actions"></div>
+      <div class="ktcl-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        관광정보 제공: 한국관광콘텐츠랩 (Korea Tourism Contents Lab)
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const TOUR_API_KEY = '52d6394a4743b5372a8fc3c71e2910bee21e12de21be2e7e1c9f58eabffc15bb';
+const BLACKLIST_KEYWORDS = ['강남축구공원','강릉문화원','청소년 해양수련원','실내빙상장','관동하키센터','라카이샌드파인 수영장'];
+
+/* ===== 날씨 필터 (수정1 기준 lclsSystm3) ===== */
+const weatherFilters = {
+  sunny: ['NA010100','NA010300','NA010400','NA020100','NA020700','NA020800','NA020900','NA030400','NA040200','NA040500','NA040700','EX030100','EX030200','EX030300','EX050600','EX070100','VE010200','VE010300','VE010600','VE010800','VE020300','VE030100','VE030400','VE030500','VE040100','VE040200','LS010700','LS011900','LS020200','LS020400','LS020500','LS020600','LS021400','LS040100'],
+  cloudy: ['NA010100','NA010300','NA010400','NA020100','NA020700','NA020800','NA030400','NA040200','NA040500','NA040700','HS010100','HS010400','HS010500','HS010700','HS010900','HS011200','HS030100','HS040200','EX020400','EX070200','VE010200','VE010300','VE010600','VE010800','VE020300','VE030100','VE030400','VE030500','VE040100','VE040200','VE020400','VE070100','VE070200','VE070300','VE070600','VE120300'],
+  rainy: ['EX020400','EX060200','EX061000','EX070200','VE020400','VE070100','VE070200','VE070300','VE070600','VE120100','VE120300'],
+  snowy: ['VE020400','VE070100','VE070200','VE070300','VE070600','VE120100','VE120300','EX020400','EX070200'],
+};
+
+const weatherBadge = {
+  all:   {cls:'badge-cloudy',label:'🗺️ 강릉 전체'},
+  sunny: {cls:'badge-sunny', label:'☀️ 맑음 추천'},
+  cloudy:{cls:'badge-cloudy',label:'⛅ 흐림 추천'},
+  rainy: {cls:'badge-rainy', label:'🌧️ 비 추천'},
+  snowy: {cls:'badge-snowy', label:'❄️ 눈 추천'},
+};
+
+/* ===== STATE ===== */
+let allSpots = {all:[],sunny:[],cloudy:[],rainy:[],snowy:[]};
+let currentPage = {all:1,sunny:1,cloudy:1,rainy:1,snowy:1};
+const PAGE_SIZE = 9;
+let currentDetailId = '';
+let currentDetailSpot = null;
+let _searchState = {tab:'',kw:'',filtered:[]};
+
+/* ===== THEME ===== */
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  const sun='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  const moon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  if(t){t.innerHTML=d==='dark'?sun:moon;t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);t.innerHTML=d==='dark'?sun:moon;});}
+})();
+
+/* ===== WEATHER MAP ===== */
+const weatherMap = {
+  0:{icon:'☀️',cond:'맑음',type:'sunny'},1:{icon:'🌤️',cond:'대체로 맑음',type:'sunny'},
+  2:{icon:'⛅',cond:'구름 조금',type:'cloudy'},3:{icon:'☁️',cond:'흐림',type:'cloudy'},
+  45:{icon:'🌫️',cond:'안개',type:'cloudy'},48:{icon:'🌫️',cond:'안개',type:'cloudy'},
+  51:{icon:'🌦️',cond:'가벼운 이슬비',type:'rainy'},53:{icon:'🌧️',cond:'이슬비',type:'rainy'},
+  55:{icon:'🌧️',cond:'강한 이슬비',type:'rainy'},61:{icon:'🌧️',cond:'가벼운 비',type:'rainy'},
+  63:{icon:'🌧️',cond:'비',type:'rainy'},65:{icon:'⛈️',cond:'강한 비',type:'rainy'},
+  71:{icon:'🌨️',cond:'가벼운 눈',type:'snowy'},73:{icon:'❄️',cond:'눈',type:'snowy'},
+  75:{icon:'❄️',cond:'강한 눈',type:'snowy'},80:{icon:'🌦️',cond:'소나기',type:'rainy'},
+  85:{icon:'🌨️',cond:'눈 소나기',type:'snowy'},95:{icon:'⛈️',cond:'뇌우',type:'rainy'},
+};
+const bannerConfig = {
+  sunny: {cls:'banner-sunny',icon:'☀️',title:'오늘 같은 날엔 바다 앞에 있어야죠!',body:'경포해변, 안목해변, 서핑까지 — 오늘이 딱이에요.'},
+  cloudy:{cls:'banner-cloudy',icon:'⛅',title:'흐려도 강릉은 볼 게 많아요 🙂',body:'카페 한 잔 하면서 오죽헌도 둘러보는 하루 어때요?'},
+  rainy: {cls:'banner-rainy',icon:'🌧️',title:'비 오는 날엔 감성 충전 모드 🌧️',body:'따뜻한 카페에서 빗소리 들으며 쉬어가요.'},
+  snowy: {cls:'banner-snowy',icon:'❄️',title:'강릉에 눈이 내려요 ❄️',body:'설경 속 경포해변, 이런 날 아니면 언제 봐요?'},
+};
+
+/* ===== 탭 전환 ===== */
+function switchTab(weather){
+  document.querySelectorAll('.weather-tab').forEach(t=>{
+    const on=t.dataset.weather===weather;
+    t.classList.toggle('active',on);
+    t.setAttribute('aria-selected',String(on));
+  });
+  document.querySelectorAll('.spots-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+weather));
+  // 검색 초기화
+  const input=document.getElementById('search-input');
+  if(input) input.value='';
+  _searchState={tab:'',kw:'',filtered:[]};
+  // 즐겨찾기 모드면 즐겨찾기 유지, 아니면 원래 그리드 복원
+  const favBtn=document.querySelector('.filter-btn:nth-child(2)');
+  const isFavMode=favBtn&&favBtn.classList.contains('active');
+  if(isFavMode){
+    filterFavorites({target:favBtn});
+  } else {
+    if(allSpots[weather]&&allSpots[weather].length>0) renderGrid(weather,currentPage[weather]);
+  }
+}
+
+/* ===== 현재 날씨 로드 ===== */
+async function loadWeather(){
+  const btn=document.getElementById('fetch-btn'),icon=document.getElementById('fetch-icon');
+  btn.disabled=true;icon.classList.add('spin');
+  try{
+    const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.7519&longitude=128.8761&current=temperature_2m,relative_humidity_2m,windspeed_10m,weathercode,cloudcover&wind_speed_unit=ms&timezone=Asia%2FSeoul');
+    const data=await res.json(),cur=data.current;
+    const meta=weatherMap[cur.weathercode]||{icon:'🌡️',cond:'알 수 없음',type:'cloudy'};
+    document.getElementById('w-icon').textContent=meta.icon;
+    document.getElementById('w-temp').textContent=Math.round(cur.temperature_2m)+'°C';
+    document.getElementById('w-cond').textContent=meta.cond;
+    document.getElementById('w-humid').textContent=cur.relative_humidity_2m+'%';
+    document.getElementById('w-wind').textContent=Math.round(cur.windspeed_10m)+' m/s';
+    document.getElementById('w-cloud').textContent=cur.cloudcover+'%';
+    switchTab(meta.type);
+    const bc=bannerConfig[meta.type],banner=document.getElementById('weather-banner');
+    banner.className='weather-banner '+bc.cls;
+    banner.querySelector('.banner-icon').textContent=bc.icon;
+    document.getElementById('banner-title').textContent=bc.title;
+    document.getElementById('banner-body').textContent=bc.body;
+  }catch(e){document.getElementById('w-cond').textContent='날씨 불러오기 실패. 다시 시도해주세요.';}
+  finally{btn.disabled=false;icon.classList.remove('spin');}
+}
+
+/* ===== 일주일 예보 (강릉_날씨_여행_가이드 기준) ===== */
+function weatherCodeToText(code){
+  const m={0:'맑음',1:'대체로 맑음',2:'부분 흐림',3:'흐림',45:'안개',48:'안개',51:'이슬비',61:'비',63:'비',71:'눈',80:'소나기',95:'뇌우'};
+  return m[code]||'날씨';
+}
+function weatherCodeToIcon(code){
+  if(code===0) return '☀️';
+  if([1,2].includes(code)) return '🌤️';
+  if(code===3) return '☁️';
+  if([45,48].includes(code)) return '🌫️';
+  if([51,61,63,80].includes(code)) return '🌧️';
+  if([71].includes(code)) return '❄️';
+  if([95].includes(code)) return '⛈️';
+  return '🌈';
+}
+function formatDay(dateStr){
+  const date=new Date(dateStr);
+  return date.toLocaleDateString('ko-KR',{weekday:'short'});
+}
+async function fetchWeeklyWeather(lat,lon){
+  const box=document.getElementById('weeklyWeather');
+  try{
+    box.innerHTML='<div class="weather-loading">주간 날씨 불러오는 중…</div>';
+    const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`);
+    const data=await res.json();
+    if(!data.daily) throw new Error('daily 없음');
+    const {time,weather_code,temperature_2m_max,temperature_2m_min}=data.daily;
+    box.innerHTML=time.slice(0,7).map((date,i)=>`
+      <div class="weekly-item">
+        <div class="day">${formatDay(date)}</div>
+        <div class="icon">${weatherCodeToIcon(weather_code[i])}</div>
+        <div class="temp">${Math.round(temperature_2m_max[i])}° / ${Math.round(temperature_2m_min[i])}°</div>
+        <div class="desc">${weatherCodeToText(weather_code[i])}</div>
+      </div>`).join('');
+  }catch(e){
+    box.innerHTML='<div class="weather-loading">주간 날씨를 불러오지 못했습니다.</div>';
+  }
+}
+
+/* ===== 관광 API ===== */
+const ALLOWED_LCLSSYSTM1=['NA','HS','EX','VE','LS'];
+
+async function fetchTourAPI(){
+  const base=`https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=${TOUR_API_KEY}&MobileOS=ETC&MobileApp=GangneungWeatherGuide&_type=json&lDongRegnCd=51&lDongSignguCd=150&numOfRows=1000`;
+  const res1=await fetch(base+'&pageNo=1');
+  if(!res1.ok) throw new Error('API 오류');
+  const data1=await res1.json();
+  const total=data1?.response?.body?.totalCount||0;
+  let items=data1?.response?.body?.items?.item||[];
+  if(total>1000){
+    const res2=await fetch(base+'&pageNo=2');
+    const data2=await res2.json();
+    items=items.concat(data2?.response?.body?.items?.item||[]);
+  }
+  return items.filter(it=>
+    (ALLOWED_LCLSSYSTM1.includes(it.lclsSystm1)||(it.lclsSystm1==='FD'&&it.lclsSystm2==='FD05'))&&
+    !BLACKLIST_KEYWORDS.some(kw=>it.title?.includes(kw))
+  );
+}
+
+async function fetchDetailAPI(contentId){
+  const res=await fetch(`https://apis.data.go.kr/B551011/KorService2/detailCommon2?serviceKey=${TOUR_API_KEY}&MobileOS=ETC&MobileApp=GangneungWeatherGuide&_type=json&contentId=${contentId}`);
+  const data=await res.json();
+  return data?.response?.body?.items?.item?.[0]||null;
+}
+
+async function fetchDetailIntroAPI(contentId,contentTypeId){
+  const res=await fetch(`https://apis.data.go.kr/B551011/KorService2/detailIntro2?serviceKey=${TOUR_API_KEY}&MobileOS=ETC&MobileApp=GangneungWeatherGuide&_type=json&contentId=${contentId}&contentTypeId=${contentTypeId}`);
+  const data=await res.json();
+  return data?.response?.body?.items?.item?.[0]||null;
+}
+
+function getIntroFields(typeId,intro){
+  if(!intro) return {};
+  const t=String(typeId);
+  if(t==='12') return {infocenter:intro.infocenter,usetime:intro.usetime,restdate:intro.restdate,parking:intro.parking,usefee:null};
+  if(t==='14') return {infocenter:intro.infocenterculture,usetime:intro.usetimeculture,restdate:intro.restdateculture,parking:intro.parkingculture,usefee:intro.usefee};
+  if(t==='28') return {infocenter:intro.infocenterleports,usetime:intro.usetimeleports,restdate:intro.restdateleports,parking:intro.parkingleports,usefee:intro.usefeeleports};
+  if(t==='39') return {infocenter:intro.infocenterfood,usetime:intro.opentimefood,restdate:intro.restdatefood,parking:intro.parkingfood,usefee:null};
+  return {};
+}
+
+async function fetchDetailImages(contentId){
+  const res=await fetch(`https://apis.data.go.kr/B551011/KorService2/detailImage2?serviceKey=${TOUR_API_KEY}&MobileOS=ETC&MobileApp=GangneungWeatherGuide&_type=json&contentId=${contentId}&imageYN=Y&numOfRows=10`);
+  const data=await res.json();
+  const item=data?.response?.body?.items?.item;
+  if(!item) return [];
+  return Array.isArray(item)?item:[item];
+}
+
+function getLabelByCode(it){
+  const m={NA01:'자연관광',NA02:'자연관광',NA03:'자연관광',NA04:'자연관광',NA05:'자연관광',HS01:'역사관광',HS02:'역사관광',HS03:'역사관광',HS04:'역사관광',EX01:'체험관광',EX02:'공예체험',EX03:'농산어촌체험',EX04:'산사체험',EX05:'웰니스',EX06:'산업관광',EX07:'기타체험',VE01:'랜드마크',VE02:'테마공원',VE03:'도시공원',VE04:'문화거리',VE05:'복합관광',VE06:'공연시설',VE07:'전시시설',VE08:'행사시설',VE09:'교육시설',VE10:'스포츠시설',VE11:'교통시설',VE12:'문화시설',LS01:'레저스포츠',LS02:'수상레저',LS03:'항공레저',LS04:'복합레저',FD05:'카페'};
+  return m[it.lclsSystm2]||'관광지';
+}
+function getEmojiByCode(it){
+  const m={NA01:'🏔️',NA02:'🌊',NA03:'🌿',NA04:'🌳',NA05:'🏞️',HS01:'🏯',HS02:'🗿',HS03:'⛩️',HS04:'🪖',EX01:'🎭',EX02:'🎨',EX03:'🌾',EX04:'🛕',EX05:'♨️',EX06:'🏭',EX07:'🎪',VE01:'🗼',VE02:'🎡',VE03:'🌸',VE04:'🚶',VE05:'🏨',VE06:'🎭',VE07:'🏛️',VE08:'🎪',VE09:'📚',VE10:'🏟️',VE11:'🚉',VE12:'🎰',LS01:'🚴',LS02:'🏄',LS03:'🪂',LS04:'🎯',FD05:'☕'};
+  return m[it.lclsSystm2]||'🏞️';
+}
+function apiItemToSpot(item,weatherType,cat,emoji){
+  return {
+    title:item.title||'이름 없음',addr1:item.addr1||'',addr2:item.addr2||'',
+    tel:item.tel||'',overview:item.overview||'',
+    firstimage:item.firstimage||'',contentid:item.contentid||'',
+    contenttypeid:item.contenttypeid||'',mapx:item.mapx||'',mapy:item.mapy||'',
+    lclsSystm1:item.lclsSystm1||'',lclsSystm2:item.lclsSystm2||'',lclsSystm3:item.lclsSystm3||'',
+    cat,emoji,tags:[],dist:item.addr1?item.addr1.replace('강원특별자치도 강릉시 ',''):'',
+    weather:weatherType,isApi:true,
+  };
+}
+
+async function loadAllTourSpots(){
+  let rawItems=[];
+  try{ rawItems=await fetchTourAPI(); }
+  catch(e){ console.warn('전체 데이터 로드 실패',e); }
+
+  // firstimage 없는 항목 제외 (detailImage2 초기 호출 없음)
+  const allItems=rawItems.filter(it=>it.firstimage);
+
+  // 전체 탭
+  allSpots['all']=allItems.map(it=>apiItemToSpot(it,'all',getLabelByCode(it),getEmojiByCode(it)));
+  renderGrid('all');
+
+  // 카페 균등 분배
+  const cafeItems=allItems.filter(it=>it.lclsSystm2==='FD05');
+  const wTypes=['sunny','cloudy','rainy','snowy'];
+  const chunk=Math.ceil(cafeItems.length/wTypes.length);
+  const cafeChunks=wTypes.map((_,i)=>cafeItems.slice(i*chunk,(i+1)*chunk));
+
+  // 날씨별 필터
+  for(let i=0;i<wTypes.length;i++){
+    const wType=wTypes[i];
+    const filters=weatherFilters[wType];
+    let spots=allItems.filter(it=>{
+      if(it.lclsSystm2==='FD05') return false;
+      return filters.includes(it.lclsSystm3);
+    }).map(it=>apiItemToSpot(it,wType,getLabelByCode(it),getEmojiByCode(it)));
+    spots=spots.concat(cafeChunks[i].map(it=>apiItemToSpot(it,wType,'카페','☕')));
+    allSpots[wType]=spots;
+    renderGrid(wType);
+  }
+}
+
+/* ===== renderGrid (통합본3 페이지 로직 + 통합_수정최종본 하트 카드) ===== */
+function renderGrid(wType, page){
+  const grid=document.getElementById('grid-'+wType);
+  if(!grid) return;
+  const spots=allSpots[wType];
+  if(!spots||spots.length===0){grid.innerHTML='<div class="api-loading">관광지 정보가 없습니다.</div>';return;}
+
+  if(page!==undefined) currentPage[wType]=page;
+  const p=currentPage[wType]||1;
+  const displaySpots=spots.slice((p-1)*PAGE_SIZE,p*PAGE_SIZE);
+  const totalPages=Math.ceil(spots.length/PAGE_SIZE);
+
+  const badge=weatherBadge[wType]||{cls:'badge-cloudy',label:'🗺️ 강릉 전체'};
+  const catColor=wType==='sunny'?'warm':wType==='rainy'?'primary':wType==='snowy'?'snow':'text-muted';
+
+  const cardsHtml=displaySpots.map((spot,idx)=>{
+    const realIdx=(p-1)*PAGE_SIZE+idx;
+    const imgHtml=spot.firstimage
+      ?`<img src="${spot.firstimage}" alt="${spot.title}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'spot-img-emoji-fallback\\'>${spot.emoji}</div>'">`
+      :`<div class="spot-img-emoji-fallback">${spot.emoji}</div>`;
+    const addrShort=spot.addr1?spot.addr1.replace('강원특별자치도 강릉시 ','').substring(0,18):'';
+    const cardId=`spot_${wType}_${realIdx}`;
+    return `
+      <article class="spot-card" data-id="${cardId}" onclick="openDetail('${wType}',${realIdx})">
+        <div class="favorite-toggle" onclick="toggleFavorite(event,'${cardId}')">
+          <div class="favorite-heart">❤️</div>
+          <div class="favorite-count">${getHeartCount(cardId)}</div>
+        </div>
+        <div class="spot-img-wrap">${imgHtml}</div>
+        <div class="spot-body">
+          <span class="spot-category" style="color:var(--color-${catColor})">${spot.cat}</span>
+          <h3 class="spot-name">${spot.title}</h3>
+          <p class="spot-desc">${spot.overview||spot.addr1||''}</p>
+          <div class="spot-tags">${addrShort?`<span class="tag">📍 ${addrShort}</span>`:''}</div>
+        </div>
+        <div class="spot-footer">
+          <span class="spot-distance" data-lat="${spot.mapy}" data-lng="${spot.mapx}">${spot._distLabel||'📍 '+( spot.addr1?spot.addr1.replace('강원특별자치도 강릉시 ','강릉 ').substring(0,24):spot.dist||'거리 계산 중…')}</span>
+          <span class="spot-badge ${badge.cls}">${badge.label}</span>
+        </div>
+      </article>`;
+  }).join('');
+
+  // 페이지네이션 (통합본3: 즐겨찾기 모드에서는 숨김)
+  let pagingHtml='';
+  if(totalPages>1 && wType!=='favorites'){
+    const makeBtn=n=>`<button class="page-btn ${n===p?'active':''}" onclick="renderGrid('${wType}',${n})">${n}</button>`;
+    const makeDot=()=>`<span class="page-btn" style="cursor:default;color:var(--color-text-faint)">…</span>`;
+    let pages=[];
+    if(totalPages<=7){
+      pages=Array.from({length:totalPages},(_,i)=>i+1);
+    }else{
+      pages.push(1);
+      const start=Math.max(2,p-2),end=Math.min(totalPages-1,p+2);
+      if(start>2) pages.push('...');
+      for(let i=start;i<=end;i++) pages.push(i);
+      if(end<totalPages-1) pages.push('...');
+      pages.push(totalPages);
+    }
+    pagingHtml=`<div class="pagination">${pages.map(n=>n==='...'?makeDot():makeBtn(n)).join('')}</div>`;
+  }
+
+  grid.innerHTML=`<div class="spots-grid-inner">${cardsHtml}</div>${pagingHtml}`;
+  renderFavUI();
+}
+
+/* ===== 상세 모달 ===== */
+async function openDetail(wType,idx){
+  const spot=allSpots[wType][idx];
+  if(!spot) return;
+  currentDetailSpot=spot;
+  currentDetailId=`spot_${wType}_${idx}`;
+  document.getElementById('detail-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  fillDetailBasic(spot,wType);
+  if(spot.contentid&&spot.isApi) loadDetailExtra(spot.contentid,spot,wType);
+}
+
+function fillDetailBasic(spot,wType){
+  const badge=weatherBadge[wType]||weatherBadge.all;
+  const heroEmoji=document.getElementById('detail-hero-emoji');
+  const heroContainer=document.getElementById('detail-hero');
+  const ex=heroContainer.querySelector('img.detail-hero-img');
+  if(ex) ex.remove();
+
+  if(spot.firstimage){
+    heroEmoji.style.display='none';
+    const img=document.createElement('img');
+    img.className='detail-hero-img';img.src=spot.firstimage;img.alt=spot.title;
+    img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+    img.onerror=()=>{heroEmoji.style.display='flex';img.remove();};
+    heroContainer.insertBefore(img,heroContainer.firstChild);
+  }else{heroEmoji.style.display='flex';heroEmoji.textContent=spot.emoji||'🏞️';}
+
+  const badgeEl=document.getElementById('detail-badge');
+  badgeEl.className='detail-hero-badge '+badge.cls;badgeEl.textContent=badge.label;
+  document.getElementById('detail-category').textContent=spot.cat;
+  document.getElementById('detail-category').style.color=`var(--color-${wType==='sunny'?'warm':wType==='rainy'?'primary':wType==='snowy'?'snow':'text-muted'})`;
+  document.getElementById('detail-modal-name').textContent=spot.title;
+  document.getElementById('detail-desc').textContent=spot.overview||'소개 정보를 불러오는 중…';
+
+  const infoGrid=document.getElementById('detail-info-grid');
+  const infoItems=[];
+  if(spot.addr1) infoItems.push({icon:'📍',label:'주소',value:spot.addr1+(spot.addr2?' '+spot.addr2:'')});
+  if(spot.tel) infoItems.push({icon:'📞',label:'전화',value:spot.tel});
+  const typeNames={'12':'관광지','14':'문화시설','15':'행사/축제','25':'여행코스','28':'레포츠','32':'숙박','38':'쇼핑','39':'음식점'};
+  if(spot.contenttypeid) infoItems.push({icon:'🏷️',label:'유형',value:typeNames[spot.contenttypeid]||spot.cat});
+  infoGrid.innerHTML=infoItems.map(it=>`
+    <div class="detail-info-item">
+      <div class="detail-info-icon">${it.icon}</div>
+      <div><div class="detail-info-label">${it.label}</div><div class="detail-info-value">${it.value}</div></div>
+    </div>`).join('');
+
+  document.getElementById('detail-tags').innerHTML='';
+  document.getElementById('detail-gallery-wrap').style.display='none';
+  document.getElementById('detail-gallery').innerHTML='';
+  document.getElementById('detail-actions').innerHTML='';
+
+  // 하트 카운트 갱신
+  const favs=JSON.parse(localStorage.getItem('gangneung_favs')||'[]');
+  const detailHeart=document.getElementById('detail-favorite');
+  detailHeart.classList.toggle('is-active',favs.includes(currentDetailId));
+  document.getElementById('detail-favorite-count').textContent=getHeartCount(currentDetailId);
+}
+
+async function loadDetailExtra(contentId,spot,wType){
+  // ① 소개글 + 추가정보 (실패해도 이미지에 영향 없음)
+  try{
+    const [detail,intro]=await Promise.all([
+      fetchDetailAPI(contentId),
+      fetchDetailIntroAPI(contentId,spot.contenttypeid),
+    ]);
+    if(detail&&detail.overview){
+      document.getElementById('detail-desc').textContent=detail.overview;
+      currentDetailSpot.overview=detail.overview;
+    }
+    const fields=getIntroFields(spot.contenttypeid,intro);
+    const homepage=detail?.homepage||'';
+    const extraItems=[];
+    if(homepage) extraItems.push({icon:'🌐',label:'홈페이지',value:homepage.replace(/<[^>]*>/g,'').trim(),isLink:true});
+    if(fields.infocenter) extraItems.push({icon:'📞',label:'문의 및 안내',value:fields.infocenter});
+    if(fields.usetime) extraItems.push({icon:'🕐',label:'이용시간',value:fields.usetime});
+    if(fields.restdate) extraItems.push({icon:'📅',label:'쉬는날',value:fields.restdate});
+    if(fields.parking) extraItems.push({icon:'🅿️',label:'주차',value:fields.parking});
+    if(fields.usefee) extraItems.push({icon:'💰',label:'이용요금',value:fields.usefee});
+    if(extraItems.length>0){
+      const infoGrid=document.getElementById('detail-info-grid');
+      infoGrid.innerHTML+=extraItems.map(it=>`
+        <div class="detail-info-item">
+          <div class="detail-info-icon">${it.icon}</div>
+          <div>
+            <div class="detail-info-label">${it.label}</div>
+            <div class="detail-info-value">${it.isLink?`<a href="${it.value}" target="_blank" style="color:var(--color-primary);word-break:break-all;">${it.value}</a>`:it.value}</div>
+          </div>
+        </div>`).join('');
+    }
+  }catch(e){console.warn('소개/추가정보 로드 실패:',e);}
+
+  // ② 이미지 갤러리 (독립 try-catch — 위가 실패해도 반드시 실행)
+  try{
+    const images=await fetchDetailImages(contentId);
+    const allImages=[];
+    if(spot.firstimage) allImages.push({originimgurl:spot.firstimage,imgname:spot.title});
+    images.forEach(img=>{if(img.originimgurl&&img.originimgurl!==spot.firstimage) allImages.push(img);});
+
+    // 대표 사진 없는 경우 갤러리 첫 이미지로 보완
+    if(!spot.firstimage&&allImages.length>0){
+      const hc=document.getElementById('detail-hero'),he=document.getElementById('detail-hero-emoji');
+      const ex=hc.querySelector('img.detail-hero-img');if(ex) ex.remove();
+      he.style.display='none';
+      const img=document.createElement('img');
+      img.className='detail-hero-img';img.src=allImages[0].originimgurl;img.alt=spot.title;
+      img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+      img.onerror=()=>{he.style.display='flex';img.remove();};
+      hc.insertBefore(img,hc.firstChild);
+    }
+
+    // 썸네일 갤러리 (2장 이상일 때)
+    if(allImages.length>1){
+      const wrap=document.getElementById('detail-gallery-wrap');
+      const gallery=document.getElementById('detail-gallery');
+      wrap.style.display='block';
+      gallery.innerHTML=allImages.map((img,i)=>`
+        <div class="gallery-thumb ${i===0?'active':''}" onclick="switchGalleryImg(this,'${img.originimgurl}')">
+          <img src="${img.originimgurl}" alt="${img.imgname||spot.title}" loading="lazy">
+        </div>`).join('');
+    }
+  }catch(e){console.warn('이미지 갤러리 로드 실패:',e);}
+}
+
+function scrollGallery(dir){document.getElementById('detail-gallery').scrollBy({left:dir*200,behavior:'smooth'});}
+
+function switchGalleryImg(thumbEl,imgUrl){
+  document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+  thumbEl.classList.add('active');
+  const hc=document.getElementById('detail-hero'),he=document.getElementById('detail-hero-emoji');
+  const ex=hc.querySelector('img.detail-hero-img');if(ex) ex.remove();
+  he.style.display='none';
+  const img=document.createElement('img');
+  img.className='detail-hero-img';img.src=imgUrl;img.alt='관광지 이미지';
+  img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+  img.onerror=()=>{he.style.display='flex';img.remove();};
+  hc.insertBefore(img,hc.firstChild);
+}
+
+function closeDetail(){document.getElementById('detail-overlay').classList.remove('open');document.body.style.overflow='';currentDetailSpot=null;}
+function handleOverlayClick(e){if(e.target===document.getElementById('detail-overlay')) closeDetail();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeDetail();});
+
+/* ===== 즐겨찾기 (Firestore 연동: 하트 + 카운트) ===== */
+
+/* localStorage 캐시 우선, 없으면 DB 조회 */
+function getHeartCount(id){
+  const cached = localStorage.getItem('heart_count_'+id);
+  if(cached !== null) return cached;
+  // DB에서 비동기로 가져와서 UI 업데이트
+  if(window.getHeartCountFromDB){
+    window.getHeartCountFromDB(id).then(count=>{
+      localStorage.setItem('heart_count_'+id, count);
+      // 해당 카드 카운트 엘리먼트 업데이트
+      document.querySelectorAll(`.spot-card[data-id="${id}"] .favorite-count`).forEach(el=>el.textContent=count);
+      if(currentDetailId===id){
+        const el=document.getElementById('detail-favorite-count');
+        if(el) el.textContent=count;
+      }
+    });
+  }
+  return '…';
+}
+
+async function toggleFavorite(event, id){
+  event.stopPropagation();
+  let favs = JSON.parse(localStorage.getItem('gangneung_favs')||'[]');
+  const idx = favs.indexOf(id);
+  const isAdding = idx === -1;
+
+  // 로컬 즐겨찾기 상태 업데이트
+  if(isAdding) favs.push(id);
+  else favs.splice(idx, 1);
+  localStorage.setItem('gangneung_favs', JSON.stringify(favs));
+
+  // UI 즉시 반영 (낙관적 업데이트)
+  const cached = parseInt(localStorage.getItem('heart_count_'+id))||0;
+  const optimistic = isAdding ? cached+1 : Math.max(0, cached-1);
+  localStorage.setItem('heart_count_'+id, optimistic);
+  renderFavUI();
+
+  // Firestore 업데이트
+  if(window.toggleHeartInDB){
+    const newCount = await window.toggleHeartInDB(id, isAdding);
+    if(newCount !== null){
+      localStorage.setItem('heart_count_'+id, newCount);
+      document.querySelectorAll(`.spot-card[data-id="${id}"] .favorite-count`).forEach(el=>el.textContent=newCount);
+      if(currentDetailId===id){
+        const el=document.getElementById('detail-favorite-count');
+        if(el) el.textContent=newCount;
+      }
+    }
+  }
+}
+
+function toggleDetailFavorite(event){
+  event.stopPropagation();
+  toggleFavorite(event, currentDetailId);
+  const favs=JSON.parse(localStorage.getItem('gangneung_favs')||'[]');
+  document.getElementById('detail-favorite').classList.toggle('is-active', favs.includes(currentDetailId));
+}
+
+function renderFavUI(){
+  const favs=JSON.parse(localStorage.getItem('gangneung_favs')||'[]');
+  document.querySelectorAll('.spot-card').forEach(card=>{
+    const id=card.dataset.id;
+    const isFav=favs.includes(id);
+    const heart=card.querySelector('.favorite-toggle');
+    if(heart) heart.classList.toggle('is-active', isFav);
+    const countEl=card.querySelector('.favorite-count');
+    if(countEl) countEl.textContent=getHeartCount(id);
+  });
+  if(currentDetailId){
+    const favs2=JSON.parse(localStorage.getItem('gangneung_favs')||'[]');
+    const dh=document.getElementById('detail-favorite');
+    if(dh){
+      dh.classList.toggle('is-active', favs2.includes(currentDetailId));
+      const el=document.getElementById('detail-favorite-count');
+      if(el) el.textContent=getHeartCount(currentDetailId);
+    }
+  }
+}
+
+/* ===== 필터 (통합본3 기준: 즐겨찾기 시 페이지버튼 숨김) ===== */
+function filterAll(e){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.spot-card').forEach(c=>{c.classList.remove('hidden');c.style.display='';});
+  document.querySelectorAll('.pagination').forEach(p=>p.style.display='flex');
+}
+
+function filterFavorites(e){
+  const favs=JSON.parse(localStorage.getItem('gangneung_favs')||'[]');
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.spot-card').forEach(c=>{
+    c.classList.toggle('hidden',!favs.includes(c.dataset.id));
+  });
+  // 즐겨찾기 모드에서 페이지 버튼 숨김
+  document.querySelectorAll('.pagination').forEach(p=>p.style.display='none');
+}
+
+/* ===== 검색 — 강화판 (1최종_ 기준: 한글 자모 분해 + 편집거리 오타 추천) ===== */
+
+/* 한글 자모 분해 */
+function disassembleHangul(str){
+  const CHO=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const JUNG=['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+  const JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  let result='';
+  for(const char of str){
+    const code=char.charCodeAt(0)-44032;
+    if(code>=0&&code<=11171){
+      result+=CHO[Math.floor(code/588)];
+      result+=JUNG[Math.floor((code%588)/28)];
+      const jong=JONG[code%28];
+      if(jong) result+=jong;
+    }else{result+=char;}
+  }
+  return result;
+}
+
+/* 편집 거리 (Levenshtein) */
+function levenshtein(a,b){
+  const m=[];
+  for(let i=0;i<=b.length;i++) m[i]=[i];
+  for(let j=0;j<=a.length;j++) m[0][j]=j;
+  for(let i=1;i<=b.length;i++){
+    for(let j=1;j<=a.length;j++){
+      m[i][j]=b[i-1]===a[j-1]
+        ?m[i-1][j-1]
+        :Math.min(m[i-1][j-1]+1,m[i][j-1]+1,m[i-1][j]+1);
+    }
+  }
+  return m[b.length][a.length];
+}
+
+/* 유사도 0~1 (자모 분해 기반) */
+function getSimilarity(a,b){
+  a=disassembleHangul(a.toLowerCase());
+  b=disassembleHangul(b.toLowerCase());
+  const dist=levenshtein(a,b);
+  return 1-dist/Math.max(a.length,b.length);
+}
+
+/* 오타 추천 — 유사도 상위 5개 */
+function getBestMatches(keyword){
+  const currentTab=document.querySelector('.weather-tab.active').dataset.weather;
+  const spots=allSpots[currentTab]||[];
+  return spots
+    .map((spot,idx)=>({spot,idx,similarity:getSimilarity(keyword,spot.title)}))
+    .filter(item=>item.similarity>0.2)
+    .sort((a,b)=>b.similarity-a.similarity)
+    .slice(0,5);
+}
+
+/* 구버전 getBestMatch 호환 래퍼 (renderSearchResults에서 사용) */
+function getBestMatch(kw,spots){
+  let best='',sc=0;
+  (spots||[]).forEach(s=>{const v=getSimilarity(kw,s.title);if(v>sc){sc=v;best=s.title;}});
+  return sc>0.3?best:null;
+}
+
+/* 검색어 하이라이트 */
+function highlightKeyword(text){
+  const keyword=document.getElementById('search-input').value.trim();
+  if(!keyword) return text;
+  const escaped=keyword.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return text.replace(new RegExp(`(${escaped})`,'gi'),'<mark style="background:#ffe066;color:#111;padding:0 2px;border-radius:4px;">$1</mark>');
+}
+
+function filterSpots(){
+  const keyword=document.getElementById('search-input').value.trim().toLowerCase();
+  const suggestionBox=document.getElementById('search-suggestions');
+  const currentTab=document.querySelector('.weather-tab.active').dataset.weather;
+  const spots=allSpots['all']||[];
+
+  /* 검색어 없으면 원래 그리드 복원 */
+  if(!keyword){
+    suggestionBox.style.display='none';
+    renderGrid(currentTab);
+    return;
+  }
+
+  const kwNoSpace=keyword.replace(/\s/g,'');
+
+  /* 공백 무시 + 제목/주소/카테고리/소개 검색 */
+  const matchedSpots=spots.filter(spot=>{
+    const title=(spot.title||'').toLowerCase().replace(/\s/g,'');
+    const addr=(spot.addr1||'').toLowerCase().replace(/\s/g,'');
+    const cat=(spot.cat||'').toLowerCase().replace(/\s/g,'');
+    const overview=(spot.overview||'').toLowerCase().replace(/\s/g,'');
+    return title.includes(kwNoSpace)||addr.includes(kwNoSpace)||cat.includes(kwNoSpace)||overview.includes(kwNoSpace);
+  });
+
+  if(matchedSpots.length>0){
+    suggestionBox.style.display='none';
+    _searchState={tab:currentTab,kw:keyword,filtered:matchedSpots};
+    renderSearchResults(currentTab,matchedSpots,keyword,1);
+    return;
+  }
+
+  /* 오타 추천 박스 */
+  const suggestions=getBestMatches(keyword);
+  suggestionBox.style.display='block';
+  if(suggestions.length>0){
+    suggestionBox.innerHTML=`
+      <div style="font-weight:700;margin-bottom:8px;color:var(--color-text-muted);">혹시 아래 관광지를 찾으셨나요?</div>
+      ${suggestions.map(item=>`
+        <div onclick="openDetail('${currentTab}',${item.idx})"
+          style="padding:10px;border-radius:8px;cursor:pointer;color:var(--color-text);">
+          🔍 ${item.spot.title}
+        </div>`).join('')}`;
+  }else{
+    suggestionBox.innerHTML='<div style="color:var(--color-text-muted);">검색 결과가 없습니다.</div>';
+  }
+}
+
+function renderSearchResults(activeTab,filtered,kw,page){
+  const grid=document.getElementById('grid-'+activeTab);
+  if(!grid) return;
+  if(filtered.length===0){
+    const suggestion=getBestMatch(kw,allSpots[activeTab]||[]);
+    grid.innerHTML=`<div class="api-loading">🔍 "${kw}" 결과 없음${suggestion?`<br>혹시 <b>${suggestion}</b> 찾으셨나요?`:''}</div>`;
+    return;
+  }
+  const totalPages=Math.ceil(filtered.length/PAGE_SIZE);
+  const display=filtered.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+  const badge=weatherBadge[activeTab]||weatherBadge.all;
+  const catColor=activeTab==='sunny'?'warm':activeTab==='rainy'?'primary':activeTab==='snowy'?'snow':'text-muted';
+  const allSpotsTab=allSpots[activeTab]||[];
+
+  const cardsHtml=display.map((spot)=>{
+    const realIdx=allSpotsTab.indexOf(spot);
+    const cardId=`spot_${activeTab}_${realIdx}`;
+    const imgHtml=spot.firstimage
+      ?`<img src="${spot.firstimage}" alt="${spot.title}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'spot-img-emoji-fallback\\'>${spot.emoji}</div>'">`
+      :`<div class="spot-img-emoji-fallback">${spot.emoji}</div>`;
+    const addrShort=spot.addr1?spot.addr1.replace('강원특별자치도 강릉시 ','').substring(0,18):'';
+    return `
+      <article class="spot-card" data-id="${cardId}" onclick="openDetail('${activeTab}',${realIdx})">
+        <div class="favorite-toggle" onclick="toggleFavorite(event,'${cardId}')">
+          <div class="favorite-heart">❤️</div>
+          <div class="favorite-count">${getHeartCount(cardId)}</div>
+        </div>
+        <div class="spot-img-wrap">${imgHtml}</div>
+        <div class="spot-body">
+          <span class="spot-category" style="color:var(--color-${catColor})">${spot.cat}</span>
+          <h3 class="spot-name">${spot.title}</h3>
+          <p class="spot-desc">${spot.overview||spot.addr1||''}</p>
+          <div class="spot-tags">${addrShort?`<span class="tag">📍 ${addrShort}</span>`:''}</div>
+        </div>
+        <div class="spot-footer">
+          <span class="spot-distance" data-lat="${spot.mapy}" data-lng="${spot.mapx}">${spot._distLabel||'📍 '+(spot.addr1?spot.addr1.replace('강원특별자치도 강릉시 ','강릉 ').substring(0,24):spot.dist||'')}</span>
+          <span class="spot-badge ${badge.cls}">${badge.label}</span>
+        </div>
+      </article>`;
+  }).join('');
+
+  // 페이지네이션 (_searchState 참조 방식으로 안전하게)
+  let pagingHtml='';
+  if(totalPages>1){
+    const makeBtn=n=>`<button class="page-btn ${n===page?'active':''}" onclick="renderSearchResults(_searchState.tab,_searchState.filtered,_searchState.kw,${n})">${n}</button>`;
+    const makeDot=()=>`<span class="page-btn" style="cursor:default;color:var(--color-text-faint)">…</span>`;
+    let pages=[];
+    if(totalPages<=7){pages=Array.from({length:totalPages},(_,i)=>i+1);}
+    else{
+      pages.push(1);
+      const s=Math.max(2,page-2),e=Math.min(totalPages-1,page+2);
+      if(s>2) pages.push('...');
+      for(let i=s;i<=e;i++) pages.push(i);
+      if(e<totalPages-1) pages.push('...');
+      pages.push(totalPages);
+    }
+    pagingHtml=`<div class="pagination">${pages.map(n=>n==='...'?makeDot():makeBtn(n)).join('')}</div>`;
+  }
+
+  grid.innerHTML=`<div class="spots-grid-inner">${cardsHtml}</div><p style="text-align:center;margin-top:var(--space-4);color:var(--color-text-muted);font-size:var(--text-sm)">검색 결과 ${filtered.length}개</p>${pagingHtml}`;
+  renderFavUI();
+}
+
+/* ===== 거리 계산 (수정1 방식: allSpots 정렬 후 재렌더링) ===== */
+const DEFAULT_LOC={lat:37.7642,lng:128.8991};
+function getDistance(a,b,c,d){
+  const r=x=>x*Math.PI/180,R=6371000,dl=r(c-a),dn=r(d-b);
+  const x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;
+  return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+function updateDistances(lat,lng,isUser=true){
+  window._lastBaseLat=lat;window._lastBaseLng=lng;window._lastIsUser=isUser;
+  ['all','sunny','cloudy','rainy','snowy'].forEach(wType=>{
+    if(!allSpots[wType]||allSpots[wType].length===0) return;
+    allSpots[wType].forEach(spot=>{
+      const la=parseFloat(spot.mapy),lo=parseFloat(spot.mapx);
+      spot._distance=(la&&lo)?getDistance(lat,lng,la,lo):99999;
+      const d=spot._distance;
+      spot._distLabel=(isUser?'📍 내 위치 기준 ':'📍 강릉역 기준 ')+(d<1000?`${Math.round(d)}m`:`${(d/1000).toFixed(1)}km`);
+    });
+    allSpots[wType].sort((a,b)=>(a._distance||99999)-(b._distance||99999));
+    renderGrid(wType,1);
+  });
+}
+function requestLocation(){
+  if(!navigator.geolocation){updateDistances(DEFAULT_LOC.lat,DEFAULT_LOC.lng,false);return;}
+  navigator.geolocation.getCurrentPosition(
+    p=>updateDistances(p.coords.latitude,p.coords.longitude,true),
+    ()=>updateDistances(DEFAULT_LOC.lat,DEFAULT_LOC.lng,false)
+  );
+}
+
+/* ===== 지도 (최종5 기준: Leaflet + 관광지 마커 + 현재위치) ===== */
+let map;
+
+function initMap(){
+
+  if(map) return;
+
+  map = L.map('map').setView([37.75,128.9],12);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+
+  /* 관광지 마커 */
+  const places = allSpots.all || [];
+
+  console.log("관광지 개수:", places.length);
+
+  const added = new Set();
+
+  places.forEach(place=>{
+
+    if(!place.mapy || !place.mapx) return;
+
+    // 중복 제거
+    const key = `${place.title}_${place.mapx}_${place.mapy}`;
+
+    if(added.has(key)) return;
+
+    added.add(key);
+
+    L.marker([
+      parseFloat(place.mapy),
+      parseFloat(place.mapx)
+    ])
+    .addTo(map)
+    .bindPopup(`
+      <div style="
+        font-size:14px;
+        font-weight:bold;
+        padding:4px 8px;
+      ">
+        ${place.title || '관광지'}
+        ${place.cat ? `<br><small>${place.cat}</small>` : ''}
+      </div>
+    `);
+
+  });
+
+
+  /* 현재 위치 */
+  if(navigator.geolocation){
+
+    navigator.geolocation.getCurrentPosition(
+
+      // 성공
+      pos=>{
+
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+
+        console.log("현재 위치:", lat, lng);
+
+        // 파란 현재위치 아이콘
+        const userIcon = L.divIcon({
+          className:'',
+          html:`
+            <div style="
+              width:22px;
+              height:22px;
+              background:#2563eb;
+              border:4px solid white;
+              border-radius:50%;
+              box-shadow:0 0 10px rgba(0,0,0,0.35);
+            "></div>
+          `,
+          iconSize:[22,22],
+          iconAnchor:[11,11]
+        });
+
+        // 현재 위치 핀
+        L.marker([lat,lng],{
+          icon:userIcon
+        })
+        .addTo(map)
+        .bindPopup('📍 현재 위치');
+
+        // 위치 반경
+        L.circle([lat,lng],{
+          radius:120,
+          color:'#2563eb',
+          fillColor:'#3b82f6',
+          fillOpacity:0.25
+        }).addTo(map);
+
+      },
+
+      // 실패
+      err=>{
+        console.log("위치 오류:", err);
+      },
+
+      // 옵션
+      {
+        enableHighAccuracy:true,
+        timeout:15000,
+        maximumAge:0
+      }
+
+    );
+
+  }
+
+}
+
+
+/* ===== INIT ===== */
+window.addEventListener('load',()=>{
+
+  loadWeather();
+
+  fetchWeeklyWeather(37.75,128.90);
+
+  loadAllTourSpots().then(()=>{
+
+    requestLocation();
+
+    initMap();
+
+  });
+
+});
+
+window.addEventListener('DOMContentLoaded',renderFavUI);
+</script>
+</body>
+</html>
